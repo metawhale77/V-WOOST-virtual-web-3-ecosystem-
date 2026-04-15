@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-BOOST</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{min-height:100vh;}
+
+/* PAGE */
+.page{display:none;min-height:100vh;}
+.active{display:flex;}
+
+/* CONTAINER */
+.container{
+display:flex;
+width:100%;
+}
+
+/* LEFT */
+.left{
+width:50%;
+padding:40px 60px;
+}
+
+.logo{font-size:26px;font-weight:600;}
+
+h1{
+margin-top:40px;
+font-size:32px;
+}
+
+.sub{
+color:#8a8a8a;
+margin:10px 0 30px;
+}
+
+/* INPUT */
+.field input{
+width:100%;
+padding:14px;
+border-radius:30px;
+border:1px solid #ddd;
+margin-bottom:15px;
+}
+
+/* PASSWORD */
+.password-box{position:relative;}
+
+.eye{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+background:#ff3b3b;
+color:#fff;
+cursor:pointer;
+}
+
+/* SOCIAL */
+.social{
+display:flex;
+gap:15px;
+margin-top:20px;
+}
+
+.social a{
+width:42px;
+height:42px;
+border:1px solid #ddd;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+
+/* RIGHT */
+.right{
+width:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.right img{
+width:80%;
+max-width:350px;
+}
+
+/* SIGNUP TEXT */
+small{
+display:block;
+font-size:12px;
+color:#888;
+margin-left:10px;
+margin-top:-10px;
+margin-bottom:10px;
+}
+
+/* NEXT PAGE */
+.next{
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+textarea{
+width:90%;
+max-width:400px;
+height:150px;
+padding:15px;
+border-radius:10px;
+border:2px solid #000;
+}
+
+/* 🔥 MOBILE FIX */
+@media(max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+.left{
+width:100%;
+padding:20px;
+}
+
+.right{
+width:100%;
+padding:10px;
+}
+
+.right img{
+width:70%;
+}
+
+h1{
+font-size:26px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="page active" id="loginPage">
+<div class="container">
+
+<div class="left">
+<div class="logo">V-BOOST</div>
+
+<h1>Welcome to V-BOOST</h1>
+<p class="sub">Where your growth becomes digital capital</p>
+
+<div class="field">
+<input id="loginEmail" placeholder="Enter email">
+</div>
+
+<div class="field password-box">
+<input id="loginPass" type="password" placeholder="Enter password">
+<i class="fa fa-eye eye" onclick="toggle('loginPass',this)"></i>
+</div>
+
+<button class="btn" onclick="login()">Log in</button>
+
+<div class="social">
+<a><i class="fab fa-google"></i></a>
+<a><i class="fab fa-facebook-f"></i></a>
+<a><i class="fab fa-apple"></i></a>
+<a><i class="fab fa-x-twitter"></i></a>
+</div>
+
+</div>
+
+<div class="right">
+<img src="https://i.ibb.co/XkytsVhb/Screenshot-2026-0416-014451.png">
+</div>
+
+</div>
+</div>
+
+<!-- SIGNUP -->
+<div class="page" id="signupPage">
+<div class="container">
+
+<div class="left">
+<div class="logo">V-BOOST</div>
+
+<h1>Create Account</h1>
+
+<div class="field">
+<input id="signupEmail" placeholder="Enter email">
+</div>
+
+<div class="field password-box">
+<input id="pass1" type="password" placeholder="Create password">
+<i class="fa fa-eye eye" onclick="toggle('pass1',this)"></i>
+<small>Use 8+ characters with uppercase, lowercase & number</small>
+</div>
+
+<div class="field password-box">
+<input id="pass2" type="password" placeholder="Confirm password">
+<i class="fa fa-eye eye" onclick="toggle('pass2',this)"></i>
+<small>Re-enter your password</small>
+</div>
+
+<button class="btn" onclick="signup()">Sign up</button>
+
+</div>
+
+<div class="right">
+<img src="https://i.ibb.co/XkytsVhb/Screenshot-2026-0416-014451.png">
+</div>
+
+</div>
+</div>
+
+<!-- NEXT -->
+<div class="page next" id="nextPage">
+
+<h2>V-BOOST</h2>
+<p>Login your metawhale account for continue with V-BOOST</p>
+
+<br>
+
+<textarea id="secret" placeholder="Enter your secret words for login account"></textarea>
+
+<br>
+
+<button class="btn" onclick="saveData()">Open Account</button>
+
+</div>
+
+<script>
+// PAGE SWITCH
+function openSignup(){
+show("signupPage");
+}
+
+function login(){
+let email=document.getElementById("loginEmail").value;
+let pass=document.getElementById("loginPass").value;
+
+if(email==""||pass.length<8){
+alert("Enter valid details");
+return;
+}
+show("nextPage");
+}
+
+function signup(){
+let e=document.getElementById("signupEmail").value;
+let p1=document.getElementById("pass1").value;
+let p2=document.getElementById("pass2").value;
+
+if(e==""||p1.length<8||p1!==p2){
+alert("Check details");
+return;
+}
+show("nextPage");
+}
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+// EYE TOGGLE
+function toggle(id,el){
+let input=document.getElementById(id);
+
+if(input.type==="password"){
+input.type="text";
+el.classList.replace("fa-eye","fa-eye-slash");
+}else{
+input.type="password";
+el.classList.replace("fa-eye-slash","fa-eye");
+}
+}
+
+// DUMMY SAVE
+function saveData(){
+alert("Saved Successfully");
+}
+</script>
+
+</body>
+</html>
